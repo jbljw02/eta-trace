@@ -1,78 +1,84 @@
-# AI Agent Instructions - Eta Trace
+# Eta Trace AI 에이전트 작업 지침
 
-Follow these standards when working on this project.
+이 프로젝트에서 작업할 때는 다음 기준을 따른다.
 
-## Core Standards
+## 기본 원칙
 
-### 1. Simple Implementation
-- Prefer the simplest implementation that meets the current requirements.
-- Do not add features, configuration, extension points, or abstractions for hypothetical future requirements (YAGNI).
-- Avoid unnecessary classes, layers, and design patterns for small features.
+### 1. 단순한 구현
 
-### 2. Separation of Responsibilities and Dependencies
-- Give each function and module one clear responsibility that can be understood and changed independently.
-- Separate responsibilities with different reasons to change, such as external API calls, data transformation, and database persistence.
-- Avoid splitting code merely to increase the number of files.
-- Do not depend directly on another module's internal implementation.
+- 현재 요구사항을 충족하는 가장 단순한 구현을 우선한다.
+- 아직 필요하지 않은 기능, 설정, 확장 지점, 추상화를 미리 추가하지 않는다(YAGNI).
+- 작은 기능에 불필요한 클래스, 계층, 디자인 패턴을 도입하지 않는다.
 
-### 3. Code That Is Easy to Delete and Replace
-- Design features so deleting them or replacing their implementation requires few changes elsewhere.
-- Minimize shared state and hidden dependencies between modules.
-- Do not create shared modules solely because code looks similar; allow small amounts of duplication when sharing would increase coupling.
+### 2. 책임 분리와 의존성 관리
 
-### 4. Naming and Style
-- Follow PEP 8 by default and maintain consistency with the existing code.
-- Use `snake_case` for function, variable, and module names.
-- Use `PascalCase` for class names and `UPPER_SNAKE_CASE` for constants.
-- Use names that convey purpose and meaning.
-- Use verbs describing actions for function names and nouns describing their subjects for variable names.
-- Use four spaces for indentation.
-- Give meaningful names to numbers and strings whose meaning is otherwise unclear.
+- 각 함수와 모듈은 독립적으로 이해하고 수정할 수 있는 하나의 명확한 책임을 맡는다.
+- 외부 API 호출, 데이터 변환, 데이터베이스 저장처럼 변경 이유가 서로 다른 작업은 분리한다.
+- 파일 수를 늘리기 위해 코드를 나누지 않는다.
+- 다른 모듈의 내부 구현에 직접 의존하지 않는다.
 
-### 5. Logic and Control Flow
-- Use early returns to reduce unnecessary nesting.
-- Make function inputs, return values, and side effects explicit.
-- Check for `None` using `is None` or `is not None`.
-- Write explicit conditions when empty values and `None` must be distinguished.
-- Do not make API calls, connect to databases, or perform similar operations at import time.
-- Do not use mutable objects as default function arguments.
+### 3. 삭제하거나 교체하기 쉬운 코드
 
-### 6. Types and Exception Handling
-- Add type hints to function parameters and return values.
-- Rely on type inference for local variables whose types are clear.
-- Catch specific exceptions that can be handled.
-- Do not suppress exceptions or disguise failures as successful results.
-- Preserve enough information to identify the cause when handling errors.
+- 기능을 삭제하거나 구현을 교체할 때 다른 부분을 최소한으로 수정하도록 설계한다.
+- 모듈 간에 공유하는 상태와 겉으로 드러나지 않는 의존성을 최소화한다.
+- 코드가 비슷하다는 이유만으로 공통 모듈을 만들지 않는다. 코드를 공유하면 결합도가 높아지는 경우에는 약간의 중복을 허용한다.
 
-### 7. Paths and Dependencies
-- Prefer `pathlib` for file path handling.
-- Do not modify `sys.path` to resolve import issues.
-- Declare directly used third-party libraries in `pyproject.toml`.
-- Explain why a new dependency is needed when adding it.
+### 4. 이름과 코드 스타일
 
-## Validation Standards
+- PEP 8을 기본으로 따르고 기존 코드와 일관성을 유지한다.
+- 함수, 변수, 모듈 이름에는 `snake_case`를 사용한다.
+- 클래스 이름에는 `PascalCase`를, 상수 이름에는 `UPPER_SNAKE_CASE`를 사용한다.
+- 이름에서 용도와 의미가 드러나도록 한다.
+- 함수 이름에는 동작을 나타내는 동사를, 변수 이름에는 대상을 나타내는 명사를 사용한다.
+- 들여쓰기에는 공백 4칸을 사용한다.
+- 숫자나 문자열만으로 의미를 파악하기 어려우면 그 의미를 드러내는 이름을 붙인다.
 
-- Perform validation appropriate to the changed behavior.
-- Test observable results rather than internal implementation details.
+### 5. 로직과 제어 흐름
 
-## Configuration and Credential Standards
+- 조기 반환을 활용해 불필요한 중첩을 줄인다.
+- 함수의 입력값, 반환값, 부수 효과가 명확히 드러나도록 한다.
+- `None` 여부는 `is None` 또는 `is not None`으로 확인한다.
+- 빈 값과 `None`을 구분해야 할 때는 조건을 명시적으로 작성한다.
+- 모듈을 불러오는 시점에 API 호출이나 데이터베이스 연결 등의 작업을 수행하지 않는다.
+- 변경 가능한 객체를 함수 매개변수의 기본값으로 사용하지 않는다.
 
-- Do not include real API keys or passwords in code or example environment variable files.
-- Read credentials from environment variables.
-- Do not add files containing real credentials to Git.
-- Do not expose credentials in logs or error messages.
+### 6. 타입과 예외 처리
 
-## Documentation Standards
+- 함수의 매개변수와 반환값에 타입 힌트를 작성한다.
+- 타입이 명확한 지역 변수는 타입 추론에 맡긴다.
+- 처리할 수 있는 예외만 구체적인 예외 유형을 지정해 잡는다.
+- 예외를 묵살하거나 실패를 성공으로 처리하지 않는다.
+- 오류를 처리할 때는 원인을 파악하는 데 필요한 정보를 남긴다.
 
-- Write instructions and procedures in the imperative mood.
-- Write comments that explain intent and reasoning rather than restating what the code does.
-- Keep execution instructions and feature descriptions aligned with the current state of the project.
+### 7. 파일 경로와 의존성
 
-## Work Plans
+- 파일 경로를 다룰 때는 `pathlib`을 우선 사용한다.
+- 모듈을 불러올 때 발생하는 문제를 해결하기 위해 `sys.path`를 수정하지 않는다.
+- 프로젝트에서 직접 사용하는 외부 라이브러리는 `pyproject.toml`에 선언한다.
+- 새 의존성을 추가할 때는 필요한 이유를 설명한다.
 
-- Follow `docs/plan/PLAN.md` when creating work plans.
-- Before starting or resuming planned work, read the relevant plan and follow its execution, review, and progress tracking rules.
+## 검증 기준
 
-## Pull Requests
+- 변경한 동작에 적합한 방법으로 검증한다.
+- 외부에서 관찰할 수 있는 결과를 기준으로 테스트한다.
 
-- Before creating or updating a pull request, read `.github/PULL_REQUEST_TEMPLATE.md` and follow its structure and instructions.
+## 설정과 인증 정보 관리
+
+- 코드나 환경 변수 예시 파일에 실제 API 키나 비밀번호를 넣지 않는다.
+- 인증 정보는 환경 변수에서 읽는다.
+- 실제 인증 정보가 담긴 파일을 Git에 추가하지 않는다.
+- 로그나 오류 메시지에 인증 정보를 노출하지 않는다.
+
+## 문서 작성 기준
+
+- 주석에는 코드만 보고 알기 어려운 구현 의도와 판단 근거를 설명한다.
+- 실행 방법과 기능 설명은 프로젝트의 현재 상태에 맞게 유지한다.
+
+## 작업 계획
+
+- 작업 계획을 작성할 때는 `docs/plan/PLAN.md`를 따른다.
+- 계획한 작업을 시작하거나 재개하기 전에 해당 계획서를 읽고 작업 수행, 검수, 진행 상황 기록에 관한 규칙을 따른다.
+
+## 풀 리퀘스트(PR)
+
+- PR을 생성하거나 수정하기 전에 `.github/PULL_REQUEST_TEMPLATE.md`를 읽고 해당 문서의 형식과 지침을 따른다.
