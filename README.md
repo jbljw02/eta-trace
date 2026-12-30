@@ -1,6 +1,5 @@
 # Eta Trace
 
-- _TBD_
 
 ## 준비
 
@@ -51,5 +50,6 @@ uv add --dev <개발 도구명>
 ## 디렉터리
 
 - `src/eta_trace/`: Python 패키지와 실행 진입점
+- `docs/api/`: 서울시 버스 도착정보·위치정보 API 활용가이드
 - `docs/plan/`: 작업 계획 템플릿과 개별 작업 문서
 - `.github/`: PR 템플릿
